@@ -1,26 +1,39 @@
 import time
-t=0
-s=1
-m=0
-while 1==1:
-	t+=1
-	if t%8==0:
-		print("                    ",0)
-	else:
-		print("                    ",8-(t%8))
-	time.sleep(1)
-	if t%8==0:
-		if s==1:
-			print(">>>>>>>>>>>>>>>>>>>) Inhale (<<<<<<<<<<<<<<<<<<<")
-		if s==2:
-			print("====================| Hold |====================")
-		if s==3:
-			print("<<<<<<<<<<<<<<<<<<<( Exhale )>>>>>>>>>>>>>>>>>>>")
-		if s==4:
-			print("====================| Hold |====================")
-			s = 0
-		s+=1
-	if t%180 ==0 :
-		m+=3
-		print("##################### ",m,"minutes finished! #####################")
-		
+import os
+import platform
+
+def clear_screen():
+    if platform.system() == "Windows":
+        os.system('cls')
+    else:
+        os.system('clear')
+
+total_seconds = 0
+phase_index = 0
+minutes_passed = 0
+
+PHASES = [
+    (">>>>>>>>>>>>>>>>>>>) Inhale (<<<<<<<<<<<<<<<<<<<", 8),
+    ("====================| Hold |====================", 8),
+    ("<<<<<<<<<<<<<<<<<<<( Exhale )>>>>>>>>>>>>>>>>>>>", 8),
+    ("====================| Hold |====================", 8),
+]
+
+try:
+    while True:
+        phase_message, phase_duration = PHASES[phase_index]
+
+        for i in range(phase_duration, 0, -1):
+            clear_screen()
+            print(f"\n{phase_message}")
+            print("                    ", i)
+            if total_seconds > 0 and total_seconds % 180 == 0:
+                minutes_passed += 3
+                print("##################### ", minutes_passed, "minutes finished! #####################")
+
+            time.sleep(1)
+            total_seconds += 1
+
+        phase_index = (phase_index + 1) % len(PHASES)
+except KeyboardInterrupt:
+    print("\n\nExiting Breath Timer. Goodbye!")
